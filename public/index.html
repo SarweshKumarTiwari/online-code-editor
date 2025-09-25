@@ -1,0 +1,48 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Express + HTMX App</title>
+    <title>Centered Text Field</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script
+      src="https://cdn.socket.io/4.8.1/socket.io.min.js"
+      integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="div">
+      <h1>Hello from Express + HTML</h1>
+      <form class="form">
+        <textarea
+          type="text"
+          class="text-field"
+          name="code"
+          placeholder="Type something..."
+        ></textarea>
+        <button
+          type="button"
+          hx-post="/submit"
+          hx-target="#message"
+          hx-swap="innerHTML"
+        >
+          submit
+        </button>
+      </form>
+      <div class="output_console">
+        <h6>Console</h6>
+        <div id="message"></div>
+      </div>
+    </div>
+  </body>
+  <script type="module">
+    import { io } from "https://cdn.socket.io/4.8.1/socket.io.esm.min.js";
+    const socket = io();
+    socket.on("connect", () => {
+      console.log(socket.id); // x8WIv7-mJelg7on_ALbx
+    });
+  </script>
+</html>
